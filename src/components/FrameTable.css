@@ -1,0 +1,125 @@
+.frame-table-container {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.frame-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--font-size-13);
+  text-align: center;
+  min-width: 320px;
+}
+
+.frame-table th,
+.frame-table td {
+  padding: 6px var(--space-8);
+  border-bottom: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
+  min-width: 40px;
+  height: 36px;
+  vertical-align: middle;
+}
+
+/* Kolom header label di sisi kiri */
+.frame-table th.frame-label-col,
+.frame-table td.frame-label-col {
+  position: sticky;
+  left: 0;
+  background-color: var(--color-surface-subtle);
+  font-size: var(--font-size-12);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-align: left;
+  min-width: 100px;
+  z-index: 2;
+  box-shadow: 1px 0 0 var(--color-border);
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 480px) {
+  .frame-table th.frame-label-col,
+  .frame-table td.frame-label-col {
+    min-width: 80px;
+    padding: var(--space-4) var(--space-8);
+  }
+}
+
+/* Header baris waktu */
+.time-header-cell {
+  background-color: var(--color-surface-subtle);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-11);
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+/* Header baris reference string */
+.ref-header-cell {
+  background-color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-14);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.ref-header-cell.is-current-step {
+  background-color: var(--color-accent-subtle);
+  color: var(--color-accent);
+  border-bottom: 2px solid var(--color-accent);
+}
+
+/* Baris status Hit/Fault (Hijau = Hit, Merah = Fault) */
+.status-row-cell {
+  font-size: var(--font-size-11);
+  font-weight: 700;
+  padding: 2px;
+  font-family: var(--font-mono);
+}
+
+.status-cell-hit {
+  background-color: var(--color-hit-subtle);
+  color: var(--color-hit);
+}
+
+.status-cell-fault {
+  background-color: var(--color-fault-subtle);
+  color: var(--color-fault);
+}
+
+/* Sel nilai frame */
+.frame-value-cell {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-14);
+  color: var(--color-text);
+  background-color: #ffffff;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+/* Frame Kosong: abu-abu */
+.frame-value-empty {
+  color: var(--color-frame-empty-text);
+}
+
+/* Frame aktif / mengalami pergantian: Biru profesional fungsional */
+.frame-value-cell.cell-frame-active {
+  background-color: var(--color-frame-active-subtle);
+  color: var(--color-frame-active);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--color-frame-active-border);
+}
+
+/* Kolom langkah aktif saat ini */
+.col-current-step {
+  background-color: #f8fafc;
+}
